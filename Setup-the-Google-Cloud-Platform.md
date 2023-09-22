@@ -1,4 +1,4 @@
-# Google Cloud Setup
+# GCP Setup
 - ไปที่ http://cloud.google.com/ เลือก [Start free](https://console.cloud.google.com/freetrial)
 - Login เข้า google account ของผู้ใช้งาน
 - ทำการยืนยันตัวตน
