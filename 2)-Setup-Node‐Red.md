@@ -49,4 +49,41 @@ ps ax|grep node
 
 ![image](https://github.com/vasu-kmitl/gcp_iot/assets/135559205/fe6748cd-6917-4ebc-b139-bfaf19f68e01)
 
+# Setup HiveMQ for testing
+- สร้าง MQTT client บน public broker เช่น HiveMQ 
+  - เข้าเวป https://www.hivemq.com/demos/websocket-client/
+  - คลิก Connect
+
+    ![image](https://github.com/vasu-kmitl/gcp_iot/assets/135559205/6a059aff-ee2a-4ad3-ad39-878ec088d2b1)
+
+  - คลิก Add New Topic Subscription
+  - ระบุ topic ที่ต้องการ subscribe เช่น ae_iot/# แล้วคลิก Subscribe
+
+    ![image](https://github.com/vasu-kmitl/gcp_iot/assets/135559205/66bab65c-5617-4691-bcb7-5f20e2dc723d)
+ 
+  - ทดลอง publish (บน client เดียวกัน) ไปยัง topic เช่น ae_iot ด้วยข้อความที่ต้องการ เช่น hello 
+
+    ![image](https://github.com/vasu-kmitl/gcp_iot/assets/135559205/4f86f71b-bfa9-4447-863d-f3f32e0933a9)
+
+# First Flow on Node-Red
+- กลับมาที่ห้าต่าง Node-Red บน browser ที่สร้างไว้บนขั้นตอนก่อนหน้า
+- ลากโหนด inject และ debug (จาก Common pellet) และ mqtt in และ mqtt out (จาก Network pellet) แล้วลากเส้นเชื่อมต่อดังภาพ
+
+![image](https://github.com/vasu-kmitl/gcp_iot/assets/135559205/1d5800ea-c685-4087-8845-884d396a63ac)
+![image](https://github.com/vasu-kmitl/gcp_iot/assets/135559205/14308ac2-14cf-4402-bedb-2d488862b265)
+
+![image](https://github.com/vasu-kmitl/gcp_iot/assets/135559205/d916b932-79c2-46d2-aef0-7d8a6dd03dea)
+
+- ดับเบิลคลิก เพื่อแก้ไข inject เปลี่ยนชนิดข้อมูลของ Payload จาก timestamp เป็น string
+
+![image](https://github.com/vasu-kmitl/gcp_iot/assets/135559205/dcd895e0-a5b8-4243-a725-d7901a36672f)
+
+- พิมพ์ข้อความที่ต้องการส่งตามที่ต้องการ เช่น hi แล้วคลิก Done
+
+![image](https://github.com/vasu-kmitl/gcp_iot/assets/135559205/5e8ee74a-ca0e-43c6-a177-016c854532c5)
+
+
+
+
+
 
