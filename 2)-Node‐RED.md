@@ -1,4 +1,5 @@
-# 
+# Install Node-RED
+
 - เปิด SSH (Secure Socket Shell) ซึ่งเป็น terminal หรือ command line window ในการเชื่อมต่อกับ VM instance
 
     ![image](https://github.com/vasu-kmitl/gcp_iot/assets/135559205/1951b972-5f1b-4003-82ec-bc55f81c257f)
@@ -12,7 +13,7 @@
 sudo apt update
 sudo apt upgrade
 ```
-- สร้างและติดตั้ง NodeJS (Core สำหรับการติดตั้งและรัน Node-Red)
+- สร้างและติดตั้ง NodeJS (Core สำหรับการติดตั้งและรัน Node-RED)
   - NodeJS มีการทำเวปลิงก์เก็บชุดคำสั่งในการสร้างตัว NodeJS สำหรับแต่ละเวอร์ชั่นไว้ (deb.nodesource.com)
   - ให้ทำการตรวจสอบเลขเวอร์ชั่นปัจจุบันของ NodeJS จาก https://nodejs.org/en โดยเลือกเวอร์ชั่นที่ระบุว่าเป็น LTS (Long term stable) 
   - ตัวอย่างข้างล่างนี้เป็นคำสั่งสำหรับเวอร์ชั่น 18.18.0 LTS (ให้ระบุเป็น 18.x โดยไม่ต้องสนใจเวอร์ชั่นย่อย)
@@ -20,11 +21,11 @@ sudo apt upgrade
 curl -sL https://deb.nodesource.com/setup_18.x | sudo -E bash -
 sudo apt-get install -y nodejs build-essential
 ```
-- ติดตั้ง Node-Red
+- ติดตั้ง Node-RED
 ```
 sudo npm install -g --unsafe-perm node-red
 ```
-- ที่จริงเมื่อถึงจุดนี้ เราสามารถรันโปรแกรม node-red ได้แล้ว แต่เพื่อความสะดวกให้ไม่ต้องมารันโปรแกรมนี้แบบ manual ทุกครั้ง จึงทำการติดตั้ง Production Process Manager และสร้าง auto-boot เพื่อรัน node-red อัตโนมัติและทำงานเป็น background ดังนี้
+- ที่จริงเมื่อถึงจุดนี้ เราสามารถรันโปรแกรม node-red ได้แล้ว แต่เพื่อความสะดวกให้ไม่ต้องมารันโปรแกรมนี้แบบ manual ทุกครั้ง จึงทำการติดตั้ง Production Process Manager และสร้าง auto-boot เพื่อรัน Node-RED อัตโนมัติและทำงานเป็น background ดังนี้
 ```
 sudo npm install -g --unsafe-perm pm2
 pm2 start `which node-red` -- -v
@@ -36,7 +37,7 @@ pm2 startup
 ![image](https://github.com/vasu-kmitl/gcp_iot/assets/135559205/45a7944e-4006-4486-9a10-f071a638b21c)
 ![image](https://github.com/vasu-kmitl/gcp_iot/assets/135559205/1f527edb-c0e6-4288-bdc4-458ad55b0c52)
 
-- ตรวจสอบว่า node-red กำลังรันอยู่หรือไม่โดยใช้คำสั่ง
+- ตรวจสอบว่า Node-RED กำลังรันอยู่หรือไม่โดยใช้คำสั่ง
 ```
 ps ax|grep node
 ```
@@ -44,11 +45,11 @@ ps ax|grep node
 
 ![image](https://github.com/vasu-kmitl/gcp_iot/assets/135559205/a4d85174-da72-4eb0-9de9-5b974ada8509)
 
-- สามารถรัน node-red บนโปรแกรม Browser (เช่น Chrome, Edge, Safari เป็นต้น) ทาง External IP address แล้วระบุต่อท้ายด้วย port 1880 เช่น ตัวอย่างต่อไปนี้
+- สามารถรัน Node-RED บนโปรแกรม browser (เช่น Chrome, Edge, Safari เป็นต้น) ทาง external IP address แล้วระบุต่อท้ายด้วย port 1880 เช่น ตัวอย่างต่อไปนี้
   - หากไม่สามารถเชื่อมต่อได้ให้ตรวจสอบการกำหนด firewall ให้ถูกต้อง 
 
 ![image](https://github.com/vasu-kmitl/gcp_iot/assets/135559205/fe6748cd-6917-4ebc-b139-bfaf19f68e01)
-
+---
 # Setup HiveMQ for testing
 - สร้าง MQTT client บน public broker เช่น HiveMQ 
   - เข้าเวป https://www.hivemq.com/demos/websocket-client/
@@ -64,17 +65,17 @@ ps ax|grep node
   - ทดลอง publish (บน client เดียวกัน) ไปยัง topic เช่น ae_iot/from_web ด้วยข้อความที่ต้องการ เช่น 'hello' 
 
     ![image](https://github.com/vasu-kmitl/gcp_iot/assets/135559205/7c3cfefd-841f-4d42-b119-3cd95591f51d)
-
-# First Flow on Node-Red
-- กลับมาที่หน้าต่าง Node-Red บน browser ที่สร้างไว้บนขั้นตอนก่อนหน้า
-- ลากโหนด inject และ debug (จาก Common pellet) และ mqtt in และ mqtt out (จาก Network pellet) แล้วลากเส้นเชื่อมต่อดังภาพ
+---
+# My First Flow
+- กลับมาที่หน้าต่าง Node-RED บน browser ที่สร้างไว้บนขั้นตอนก่อนหน้า
+- ลาก inject node และ debug node (จาก Common pellet) และ mqtt in node และ mqtt out node (จาก Network pellet) แล้วลากเส้นเชื่อมต่อดังภาพ
 
 ![image](https://github.com/vasu-kmitl/gcp_iot/assets/135559205/1d5800ea-c685-4087-8845-884d396a63ac)
 ![image](https://github.com/vasu-kmitl/gcp_iot/assets/135559205/14308ac2-14cf-4402-bedb-2d488862b265)
 
 ![image](https://github.com/vasu-kmitl/gcp_iot/assets/135559205/d916b932-79c2-46d2-aef0-7d8a6dd03dea)
 
-- ดับเบิลคลิก เพื่อแก้ไข inject เปลี่ยนชนิดข้อมูลของ Payload จาก timestamp เป็น string
+- ดับเบิลคลิก เพื่อแก้ไข inject node เปลี่ยนชนิดข้อมูลของ Payload จาก timestamp เป็น string
 
     ![image](https://github.com/vasu-kmitl/gcp_iot/assets/135559205/dcd895e0-a5b8-4243-a725-d7901a36672f)
 
@@ -82,12 +83,12 @@ ps ax|grep node
 
     ![image](https://github.com/vasu-kmitl/gcp_iot/assets/135559205/5e8ee74a-ca0e-43c6-a177-016c854532c5)
 
-- ดับเบิลคลิก เพื่อเข้าแก้ไข mqtt out
+- ดับเบิลคลิก เพื่อเข้าแก้ไข mqtt out node
 - คลิก ปุ่มดินสอ 
 ![image](https://github.com/vasu-kmitl/gcp_iot/assets/135559205/dcf742ba-2f7e-4ea9-b59d-0cee0862d0c3)
 เพื่อเพิ่ม mqtt-broker
 
-- ป้อนลิงก์ของ mqtt broker ที่ใช้ เช่น mqtt-dashboard.com (สำหรับ Hive MQ) แล้วคลิก Add
+- ป้อนลิงก์ของ MQTT broker ที่ใช้ เช่น mqtt-dashboard.com (สำหรับ Hive MQ) แล้วคลิก Add
     - ค่าอื่น ๆ อาจปรับตามความเหมาะสม โดยอาจใช้ตามที่เป็นอยู่ก่อนเพื่อคว่ามสะดวก
     - อาจเพิ่มความปลอดภัยโดยกำหนด username / password ในแท็บ Security ทั้งนี้ขึ้นกับการกำหนดค่าในฝั่ง broker ด้วย
 
@@ -97,8 +98,8 @@ ps ax|grep node
 
       ![image](https://github.com/vasu-kmitl/gcp_iot/assets/135559205/7b0a6911-f3f7-4c98-baba-e9c768d85a3d)
 
-- ดับเบิลคลิก เพื่อเข้าแก้ไข mqtt in
-- เลือก Server เป็นค่าเดียวกับฝั่ง mqtt out
+- ดับเบิลคลิก เพื่อเข้าแก้ไข mqtt in node
+- เลือก Server เป็นค่าเดียวกับฝั่ง mqtt out 
 - กำหนด topic ที่ต้องการ subscribed เช่น ae_iot/# แล้วคลิก Done 
 
     ![image](https://github.com/vasu-kmitl/gcp_iot/assets/135559205/8ed793b7-dd60-4ce2-86ef-6efcf418e3f4)
@@ -117,7 +118,8 @@ ps ax|grep node
 - คลิกปุ่ม ![image](https://github.com/vasu-kmitl/gcp_iot/assets/135559205/be90c126-b2fd-4371-898b-253608277f9e) เพื่อเปิดหน้าต่างแสดงข้อมูลการ debug
 
 ![image](https://github.com/vasu-kmitl/gcp_iot/assets/135559205/aa2cd20e-b4f3-4cc8-92b1-64a8df0589ff)
-
+---
+# Test the Flow
 - ทดลองพ่นข้อมูล (inject) โดยกดปุ่ม inject ข้อมูล 
   - ข้อมูลจะถูก publish ผ่าน mqtt out node ไปยัง MQTT broker ที่ตั้งไว้
   - MQTT broker จะ publish ส่งต่อข้อมูลออกมายัง client ที่ subscribed topic ที่เกี่ยวข้อง ซึ่ง mqtt in node ได้ subscribed เอาไว้
