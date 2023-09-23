@@ -50,7 +50,7 @@ ps ax|grep node
 
 ![image](https://github.com/vasu-kmitl/gcp_iot/assets/135559205/fe6748cd-6917-4ebc-b139-bfaf19f68e01)
 ---
-# Setup HiveMQ for testing
+# Setup HiveMQ (for testing)
 - สร้าง MQTT client บน public broker เช่น HiveMQ 
   - เข้าเวป https://www.hivemq.com/demos/websocket-client/
   - คลิก Connect
