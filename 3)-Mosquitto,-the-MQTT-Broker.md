@@ -21,7 +21,7 @@ ps ax|grep mosq
 - พร้อมสำหรับการใช้งาน broker โดยผ่าน External IP address ของ GCP ที่สร้างขึ้น ทางพอร์ท TCP 1883 (ที่เคยตั้ง firewall rule ไว้)
 
 ---
-# Test on Node-RED
+# Test with Node-RED
 
 - ทดลองใช้งานบน Node-RED โดยเพิ่มและเปลี่ยน server มาใช้ IP address ดังกล่าวแทน ทั้งของ mqtt out node และ mqtt in node
 
@@ -42,7 +42,7 @@ ps ax|grep mosq
 
 ---
 
-# Install Mosquitto MQTT Clients (for publish and subscribe) *(Optional)*
+# Install Mosquitto MQTT Clients *(Optional)*
 
 - หากต้องการใช้งานเป็น client เพื่อ publish/subscribe ผ่านคำสั่งทาง command line ให้ลงโปรแกรมเพิ่มเติมดังนี้
 ```
