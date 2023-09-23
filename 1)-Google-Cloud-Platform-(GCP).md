@@ -1,4 +1,4 @@
-# GCP Setup
+# Register to the GCP
 - ไปที่ http://cloud.google.com/ เลือก [Start free](https://console.cloud.google.com/freetrial)
 - Login เข้า google account ของผู้ใช้งาน
 - ทำการยืนยันตัวตน
@@ -12,7 +12,8 @@
   - แต่หาก Activate จะมี option ในการบริหารจัดการ project ได้ (แต่ยังไม่จำเป็น)
 
       <img src="https://github.com/vasu-kmitl/gcp_iot/assets/135559205/5df7e69c-639d-406c-b3bb-a48b334c1c3e" width="75%" />
-# Create A Virtual Machine
+---
+# Create a Virtual Machine
 - คลิก My First Project เพื่อเข้าสู่หน้าการจัดการ Project
 
     ![image](https://github.com/vasu-kmitl/gcp_iot/assets/135559205/b6391157-1114-4863-90a3-e74866921664)
@@ -47,7 +48,7 @@
     - ทั้งนี้ บางพื้นที่อาจมีบางระบบไม่เพียงที่จะให้บริการ ต้องศึกษาหรือทดลองเลือกพื้นที่บริการอื่นดู
 
       ![image](https://github.com/vasu-kmitl/gcp_iot/assets/135559205/05690569-9a20-425d-b676-e153875db47b)
-
+---
 # Setup the Firewall
 - ตรวจสอบ การเชื่อมต่อกับ VM ที่สร้างขึ้น โดยใช้ Command Prompt ของ Windows พิมพ์คำสั่ง ping ไปยัง External IP address ของ VM Instance 
 
