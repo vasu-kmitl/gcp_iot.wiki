@@ -135,7 +135,7 @@ ps ax|grep node
 
 ![image](https://github.com/vasu-kmitl/gcp_iot/assets/135559205/0ca6fced-ba06-4db5-81c0-d75fc08e9d80)
 
-- จบในส่วนของ Node-RED
+- จบในส่วนของ Node-RED ตอนต่อไปจะทำ broker ใช้เองล่ะ (Mosquitto)
 
 
 
