@@ -53,19 +53,21 @@ ps ax|grep mosq
 ```
 sudo apt install mosquitto-clients
 ```
-- เราสามารถ publish ด้วยคำสั่ง mosquitto_pub โดยระบุ host(-h), topic (-t) และ message (-m) เช่น
+- เราสามารถ publish ด้วยคำสั่ง mosquitto_pub บน SSH โดยระบุ host(-h), topic (-t) และ message (-m) เช่น
 ```
 mosquitto_pub -h 34.87.112.202 -t ae_iot/from_cli -m hey
 ```
+- client ต่าง ๆ ที่ subscribed topic เอาไว้ เช่นบน Node-RED จะได้รับข้อความที่ส่งไป
+
 ![image](https://github.com/vasu-kmitl/gcp_iot/assets/135559205/0818bf4e-db55-45e9-911d-3894c97afe96)
 
 - หรือ subscribe ด้วยคำสั่ง mosquitto_sub โดยระบุ host(-h) และ topic (-t) เช่น
 ```
 mosquitto_sub -h 34.87.112.202 -t ae_iot/#
 ```
-  - ในระหว่างการ subscribe โปรแกรมจะรอรับ message เพียงอย่างเดียว 
+  - ในระหว่างการ subscribe โปรแกรมจะรอรับ message เพียงอย่างเดียว โดยรอการ publish มาจาก client อื่นๆ เช่น บน Node-RED หรือเปิด SSH อีกหนึ่งหน้าต่าง เพื่อ publish ด้วย command line
     - หากต้องการยกเลิก ให้กด Ctrl-C
-    - หากต้องการ subbscribe เพิ่มเติม หรือต้องการใช้งาน command line คำสั่งอื่น ๆ ให้เปิด SSH หน้าต่างใหม่เพื่อดำเนินการ
+    - หากต้องการ subscribe เพิ่มเติม หรือต้องการใช้งาน command line คำสั่งอื่น ๆ ให้เปิด SSH หน้าต่างใหม่เพื่อดำเนินการ
 
 ![image](https://github.com/vasu-kmitl/gcp_iot/assets/135559205/e728d76c-29b5-4786-96f9-6470b0cb5d38)
 
