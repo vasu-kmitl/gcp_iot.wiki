@@ -5,18 +5,23 @@
 
     ![image](https://github.com/vasu-kmitl/gcp_iot/assets/135559205/f738960a-8831-4a27-9668-cf67807ac0c9)
 
-- อัพเดทรายการ download ล่าสุด แล้ว install Mosquitto
+- update/upgrade (ถ้ายังไม่ได้ทำ) แล้ว install Mosquitto
 ```
 sudo apt update
-sudo apt-add-repository ppa:mosquitto-dev/mosquitto-ppa
-sudo apt update
+sudo apt upgrade
 sudo apt install mosquitto
+```
+เพิ่มคำสั่งใน configuration file ของ Mosquitto เพื่ออนุญาตให้ทุก IP address สามารถเข้าถึง broker ได้ แล้ว restart โปรแกรม
+```
+echo "listener 1883 0.0.0.0" | sudo tee -a /etc/mosquitto/mosquitto.conf
+sudo systemctl restart mosquitto
 ```
 - ตรวจสอบว่า Mosquitto ถูก installed และ run อยู่หรือไม่
 ```
 ps ax|grep mosq
 ```
 ![image](https://github.com/vasu-kmitl/gcp_iot/assets/135559205/f619393a-12fc-4840-94b5-82e66e7d0860)
+
 
 - พร้อมสำหรับการใช้งาน broker โดยผ่าน External IP address ของ GCP ที่สร้างขึ้น ทางพอร์ท TCP 1883 (ที่เคยตั้ง firewall rule ไว้)
 
