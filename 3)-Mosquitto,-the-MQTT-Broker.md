@@ -11,7 +11,7 @@ sudo apt update
 sudo apt upgrade
 sudo apt install mosquitto
 ```
-เพิ่มคำสั่งใน configuration file ของ Mosquitto เพื่ออนุญาตให้ทุก IP address สามารถเข้าถึง broker ได้ แล้ว restart โปรแกรม
+- เพิ่มคำสั่งใน configuration file ของ Mosquitto เพื่ออนุญาตให้ทุก IP address สามารถเข้าถึง broker ได้ แล้ว restart โปรแกรม
 ```
 echo "listener 1883 0.0.0.0" | sudo tee -a /etc/mosquitto/mosquitto.conf
 sudo systemctl restart mosquitto
