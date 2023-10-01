@@ -19,7 +19,7 @@ sudo apt upgrade
   - ตัวอย่างข้างล่างนี้เป็นคำสั่งสำหรับเวอร์ชั่น 18.18.0 LTS (ให้ระบุเป็น 18.x โดยไม่ต้องสนใจเวอร์ชั่นย่อย)
 ```
 curl -sL https://deb.nodesource.com/setup_18.x | sudo -E bash -
-sudo apt-get install -y nodejs build-essential
+sudo apt install -y nodejs build-essential
 ```
 - ติดตั้ง Node-RED
 ```
