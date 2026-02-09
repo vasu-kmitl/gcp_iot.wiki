@@ -95,10 +95,8 @@ ps ax|grep node
       ![image](https://github.com/vasu-kmitl/gcp_iot/assets/135559205/0f87305d-2d77-4c4f-83c0-850a7a644d27)
 
 - กำหนด topic ที่ต้องการ publish เช่น ae_iot/from_nodered แล้วคลิก Done
-
       
-<img width="627" height="397" alt="image" src="https://github.com/user-attachments/assets/0c05242d-8328-4e65-9fd8-04c9b51f641a" />
-
+<img width="629" height="398" alt="image" src="https://github.com/user-attachments/assets/f80e2752-34de-430b-b2a8-a87d11cd4f07" />
 
 - ดับเบิลคลิก เพื่อเข้าแก้ไข mqtt in node
 - เลือก Server เป็นค่าเดียวกับฝั่ง mqtt out 
